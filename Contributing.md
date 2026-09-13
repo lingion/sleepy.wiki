@@ -1,6 +1,6 @@
 # Contributing
 
-> TL;DR:怎么给 Sleepy 报 issue、提 PR、做翻译、做新学校适配,以及社区共守的规矩。想先把 App 跑起来看效果,从[快速上手](Quick-Start)开始。
+> TL;DR:怎么给 Sleepy 报 issue、提 PR、做翻译、做新学校适配,以及社区共守的规矩。想先把 App 跑起来看效果,从[快速上手](Quick-Start)开始。仓库根的 [CONTRIBUTING.md](https://github.com/lingion/sleepy/blob/main/CONTRIBUTING.md) 是本文的速览版,以仓库内版本为准。
 
 本文基于 v1.0.54。项目交流以中文为主,英文亦可。
 

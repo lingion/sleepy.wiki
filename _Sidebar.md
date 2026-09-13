@@ -67,3 +67,4 @@
 - [[仓库文档地图|Project-Docs]]
 - [[关于页与致谢|About-Page]]
 - [[参与贡献|Contributing]]
+- [仓库 README](https://github.com/lingion/sleepy#readme)

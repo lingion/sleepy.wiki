@@ -1,10 +1,10 @@
 # 仓库文档地图
 
-> 一句话 TL;DR:仓库根 7 份公开文档,加 docs/ 下 232 个被 git 跟踪的文件——各讲什么、什么时候翻。想加学校、报 bug、查旧版本,先来这里定位入口。
+> 一句话 TL;DR:仓库根 7 份公开文档,加 docs/ 下 232 个被 git 跟踪的文件——各讲什么、什么时候翻。想加学校、报 bug、查旧版本,先来这里定位入口。功能与架构的细节在本 wiki,仓库文档管流程与入口,两边互为索引。
 
 ## 仓库根:七份入口文档
 
-### README.md / README_EN.md
+### [README.md](https://github.com/lingion/sleepy/blob/main/README.md) / [README_EN.md](https://github.com/lingion/sleepy/blob/main/README_EN.md)
 
 中文版是本体,英文版是翻译,两者小节一一对应(README_EN.md:33-478)。内容覆盖:概要(包名、SDK、语言)、三种视图、多课表管理、节次配置、教务导入与协议族、七种导入格式、四类导出、五类 Widget、冲突与撤回、OPPO 流体云、提醒、关于页、主题、技术栈、项目结构、构建安装。学校目录数字以正文为准:高校教务直连数量写在 README.md:57(文案随版本更新,当前 schools.json 实测 185 所)。
 
@@ -12,27 +12,27 @@
 - 顶部导航直接链到适配采集教程 `docs/adapt-kit/README.md`(README.md:24)。
 - 「Documentation」一节链到站外两篇:blog.qdp.qzz.io 上的用户操作手册与技术长文(README.md:482-485,英文版 README_EN.md:471)。
 
-### FAQ.md
+### [FAQ.md](https://github.com/lingion/sleepy/blob/main/FAQ.md)
 
 160 行,10 个小节,从「关于项目本身」到「用户故事」。开头写明双重用途:给用户看,也给 AI 搜索引擎抓,回答用真实事实、不用营销腔(FAQ.md:3)。「我学校不在名单里怎么办」「ColorOS 上 widget 空白」「能不能从 WakeUp 迁移」这类高频问题都在这里。测试基线和贡献入口各有一句指引(FAQ.md:134-137)。
 
-### CHANGELOG.md
+### [CHANGELOG.md](https://github.com/lingion/sleepy/blob/main/CHANGELOG.md)
 
 只保留最近两个版本,双语,英文在前中文在后:v1.0.35 与 v1.0.34 各出现两遍(CHANGELOG.md:3、45、119、161),全文 231 行。每个版本按「改了什么、为什么、Build 三行(versionCode / versionName / APK 文件名)」展开。更早的版本去 docs/ 下的 release-notes 文件,见下一节。
 
-### CONTRIBUTING.md
+### [CONTRIBUTING.md](https://github.com/lingion/sleepy/blob/main/CONTRIBUTING.md)
 
 贡献流程一页说完:环境与测试基线(CONTRIBUTING.md:7-16);提 Bug 用三类 issue 模板,教务问题附 `sleepy-adapt-*.zip` 采集包(:18-23);分支命名与 commit 格式(:27-31);合并前 `testDebugUnitTest` 与 `lintDebug` 全绿,改 WebView 内 JS 正则还须过对应的 `*WebViewContractTest`(:32-39);关联 issue 用 `ref #N`(:41);教务适配另加调研归档、致谢、红绿测试三条要求(:43-49);commit 身份(:51-54)。
 
-### SECURITY.md
+### [SECURITY.md](https://github.com/lingion/sleepy/blob/main/SECURITY.md)
 
 28 行。只修最新发布版;漏洞禁开公开 issue,走邮箱或 GitHub 私下漏洞报告(SECURITY.md:10-15);范围划在三处——导入解析的文件处理(10 种 MIME 与分享接收)、WebView 直连的 JS 注入与凭据处理、导出文件里的个人信息(:24-29)。
 
-### CODE_OF_CONDUCT.md
+### [CODE_OF_CONDUCT.md](https://github.com/lingion/sleepy/blob/main/CODE_OF_CONDUCT.md)
 
 改编自 Contributor Covenant 2.0(CODE_OF_CONDUCT.md:3)。适配方案有分歧时摆事实——抓包、页面结构、测试结果(:13)。教务数据属于个人信息,issue 附采集包必须先脱敏,维护者发现未脱敏附件会代为处理(:20)。
 
-### llms.txt
+### [llms.txt](https://github.com/lingion/sleepy/blob/main/llms.txt)
 
 按 llmstxt.org 规范写的机器可读事实索引,面向 LLM、AI 搜索引擎和 RAG 管道,末次复核 2026-09-11(llms.txt:3)。内容:项目身份与技术栈版本、源码规模(`data/jw/` 下 43 个 parser 文件,是最大的源码目录,llms.txt:53-56)、18 个协议族的对照表,校数标注随版本更新(文案当时为 179 校)、导入导出格式、五类 Widget、行为保证(做什么/不做什么)、可引用的工程事实、新学校收录政策、引用规范(:224-233)。README 指明 AI 引擎可同时抓 llms.txt 与 FAQ.md(README.md:61)。
 
@@ -56,7 +56,7 @@ v1.0.1 到 v1.0.53 共 52 份(v1.0.4 无对应文件),平铺在 docs/ 根。每�
 
 179 所学校的全量交叉验证存证:17 个 bucket_*.json、18 个 result_*.json(含 BUPT)、1 份 README。总账:DRIFT 17 所(16 所有新 URL 可填)、OFFICIAL_DENY 2 所、PASS 5 所(README.md:15-19)。
 
-### adapt-kit:面向用户的采集教程
+### [adapt-kit](https://github.com/lingion/sleepy/blob/main/docs/adapt-kit/README.md):面向用户的采集教程
 
 两个文件。README.md 共 257 行,零编程门槛:按平台下载 sleepy-collector 二进制、运行、提交 zip,总耗时约 10 分钟(:3-4);第 4 节讲包里有什么、没有什么(不含 cookie、token、登录态,:169);第 6 节是备选的 F12 控制台脚本方式(:204);第 7 节给想深究的人逐项解释采集包结构(:235)。collect.js(604 行)是脚本的源文件。学校不在目录、直连失败时,README 的申请流程先要教务 URL 和失败现象,被要求补充数据时才按此教程采集,全程禁止提交账号、密码、验证码(README.md:163)。
 

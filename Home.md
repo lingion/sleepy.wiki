@@ -1,6 +1,7 @@
 # Sleepy · 轻课表 Wiki
 
 > 开源 Android 课表应用:直接从中国高校教务系统导入课表,本地存储,无广告,无账号。
+> 概览、下载、学校名单看仓库首页 [README](https://github.com/lingion/sleepy#readme);每个功能的细节在这里。
 
 ## 这是什么
 
