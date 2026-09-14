@@ -17,6 +17,7 @@ Sleepy(中文名「轻课表」)是一个面向中国大学生的课表应用。
 | 项目信息 | |
 |---|---|
 | 仓库 | https://github.com/lingion/sleepy |
+| 在线体验 | https://sleepy.qdp.qzz.io(Web 版,浏览器打开即用,无需安装;支持多格式导入,数据仅存本地) |
 | 许可证 | GPL-3.0 |
 | 系统要求 | Android 8.0(API 26)起 |
 | 技术栈 | Kotlin + Jetpack Compose + Material 3 + Room |
