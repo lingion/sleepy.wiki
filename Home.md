@@ -21,6 +21,7 @@ Sleepy(中文名「轻课表」)是一个面向中国大学生的课表应用。
 | 系统要求 | Android 8.0(API 26)起 |
 | 技术栈 | Kotlin + Jetpack Compose + Material 3 + Room |
 | 语言 | 简体中文 / 繁体中文 / English / 日本語 / Español |
+| 交流群 | QQ **1063407652**(QQ 搜索群号加入)— 反馈、建议、版本更新通知 |
 
 ## wiki 导航
 

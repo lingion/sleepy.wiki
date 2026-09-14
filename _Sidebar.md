@@ -68,3 +68,7 @@
 - [[关于页与致谢|About-Page]]
 - [[参与贡献|Contributing]]
 - [仓库 README](https://github.com/lingion/sleepy#readme)
+
+**社区**
+- [QQ 交流群 1063407652](https://github.com/lingion/sleepy#社区)
+- [Discussions](https://github.com/lingion/sleepy/discussions)
