@@ -1,8 +1,8 @@
 # 代码库地图
 
-> 一句话 TL;DR:Sleepy 主源码 169 个 Kotlin 文件怎么分组、每组干什么、测试放在哪。给想动手改代码的贡献者用,读完你知道该开哪个文件。
+> 一句话 TL;DR:Sleepy 主源码 177 个 Kotlin 文件怎么分组、每组干什么、测试放在哪。给想动手改代码的贡献者用,读完你知道该开哪个文件。
 
-主源码在 `app/src/main/java/com/lingion/sleepy/`,共 169 个文件,分成四个包加根包。行数最多的两块是 `data`(61 文件)和 `ui`(48 文件),`widget` 39 个、`util` 19 个,根包只有 `MainActivity` 和 `SleepyApp` 两个文件。
+主源码在 `app/src/main/java/com/lingion/sleepy/`,共 177 个文件,分成四个包加根包。行数最多的两块是 `data`(61 文件)和 `ui`(48 文件),`widget` 39 个、`util` 19 个,根包只有 `MainActivity` 和 `SleepyApp` 两个文件。
 
 ```text
 com.lingion.sleepy/
@@ -48,7 +48,7 @@ UI 层只调 `ScheduleRepository`,不直接碰 DAO(app/src/main/java/com/lingion
 
 - 基建:`JwProtocol.kt` 定义协议类型常量,继承自 WakeupSchedule_BUPT(Apache-2.0)的协议枚举(app/src/main/java/com/lingion/sleepy/data/jw/JwProtocol.kt:4);`JwParser.kt` 是全部解析器的抽象基类,同样注明了上游出处(app/src/main/java/com/lingion/sleepy/data/jw/JwParser.kt:21);`JwParserRegistry` 持有「协议 type → parser 工厂」这张单一来源表,type 为空时跑全部候选、按 confidence 和课程数裁决(app/src/main/java/com/lingion/sleepy/data/jw/JwParserRegistry.kt:6);`JwParseDiagnostics` 在 parser 之上做失败分类,区分会话过期、登录页、无课表容器(app/src/main/java/com/lingion/sleepy/data/jw/JwParseDiagnostics.kt:19)。
 - 解析器:30 个具体 parser,一个文件一个,强智 QZ 系 7 个变体、正方 ZF 系 2 个、URP 2 个,再加 EAMS5、CQU、UCAS、BJTU、ZJU、USTC、SCU、SEU、NEU、WHUT、 PKU 等单校实现。单双周修正集中在 `JwParity`,五个同型端点的 parser 共用一份语义(app/src/main/java/com/lingion/sleepy/data/jw/JwParity.kt:10)。
-- 学校元数据:`JwSchoolInfo` 定义学校条目结构,数据从 `assets/schools.json` 读进 `JwImportViewModel`(app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:54)。当前 schools.json 有 185 条条目。`SchoolDomainMatch` 把用户手输的 typed URL 映射回目录条目,处理门户域名混进来的场景(app/src/main/java/com/lingion/sleepy/data/jw/SchoolDomainMatch.kt:18)。`Eams5PathPrefix` 推断 supwisdom 新版平台的两种部署前缀(app/src/main/java/com/lingion/sleepy/data/jw/Eams5PathPrefix.kt:4)。
+- 学校元数据:`JwSchoolInfo` 定义学校条目结构,数据从 `assets/schools.json` 读进 `JwImportViewModel`(app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:54)。当前 schools.json 有 337 条条目。`SchoolDomainMatch` 把用户手输的 typed URL 映射回目录条目,处理门户域名混进来的场景(app/src/main/java/com/lingion/sleepy/data/jw/SchoolDomainMatch.kt:18)。`Eams5PathPrefix` 推断 supwisdom 新版平台的两种部署前缀(app/src/main/java/com/lingion/sleepy/data/jw/Eams5PathPrefix.kt:4)。
 - WebView 内 fetch:`JwFetchProtocol` 按学校声明 fetch 模式,四种 `FetchKind`(WISEDU / ZF_NEW / QZ / QZ_IEAS),pick 返回 null 就走原来的 outerHTML 路径(app/src/main/java/com/lingion/sleepy/data/jw/JwFetchProtocol.kt:9);`JwFetchError` 定义桥协议错误分类。
 
 给新学校加解析,动这里 + `schools.json` + 测试 fixture,三处缺一不可。
@@ -102,11 +102,11 @@ UI 层只调 `ScheduleRepository`,不直接碰 DAO(app/src/main/java/com/lingion
 
 ## 资源目录两处要紧的
 
-- `app/src/main/assets/schools.json`:185 条学校教务入口,`JwImportViewModel` 启动时读入。改学校数据必须同步改 `app/src/test/resources/jw/schools.json`(测试读的就是这份)。
+- `app/src/main/assets/schools.json`:337 条学校教务入口,`JwImportViewModel` 启动时读入。改学校数据必须同步改 `app/src/test/resources/jw/schools.json`(测试读的就是这份)。
 - `app/src/main/assets/PARSERS_NOTICE.json`:WakeUpSchedule_BUPT(Apache-2.0)的署名与修改文件清单。
 - 文案在 `app/src/main/res/values*`,六个目录:默认目录是简体中文,另有 en、es、ja、zh-rCN、zh-rTW 五个翻译目录。改用户可见字符串时六处都要过一遍。
 
-## 测试源集 app/src/test:151 个文件
+## 测试源集 app/src/test: 166 个文件
 
 纯 JVM 单测,和主源码同包名镜像分布:
 

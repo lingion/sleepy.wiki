@@ -17,7 +17,7 @@
 
 课表数据的一切写操作集中在 `app/src/main/java/com/lingion/sleepy/data/repository/ScheduleRepository.kt:326` 的 `onDataChanged()`。它先调 `WidgetUpdater.notifyDataChanged(app)` 刷桌面组件,再调 `notificationScheduler.scheduleAll()` 重排课前提醒与流体云(`ScheduleRepository.kt:328-333`),两件事一起做,widget 与通知不会各刷各的。
 
-调 `onDataChanged()` 的写方法覆盖 16 处:课表增删改与切表(`ScheduleRepository.kt:87、120、134、142`)、单课与批量导入(`ScheduleRepository.kt:165、174、185、193`)、组编辑与删课(`ScheduleRepository.kt:200、214、218、226、236`)、行级 diff 保存(`ScheduleRepository.kt:288`)、覆盖式导入(`ScheduleRepository.kt:300`)、撤回恢复(`ScheduleRepository.kt:58`)。
+调 `onDataChanged()` 的写方法覆盖 18 处:课表增删改与切表(`ScheduleRepository.kt:87、120、134、142`)、单课与批量导入(`ScheduleRepository.kt:165、174、185、193`)、组编辑与删课(`ScheduleRepository.kt:200、214、218、226、236`)、行级 diff 保存(`ScheduleRepository.kt:288`)、覆盖式导入(`ScheduleRepository.kt:300`)、撤回恢复(`ScheduleRepository.kt:58`)。
 
 两个例外:
 

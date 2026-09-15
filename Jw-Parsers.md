@@ -71,7 +71,7 @@ abstract class JwParser(val source: String) {
 
 每次尝试都会记一条 `ParserAttempt` 快照(parserName、type、courseCount、confidence、matchedFeatures、exception,`JwParserRegistry.kt:15`),异常信息只留类名加 60 字以内的 message,禁止塞 HTML 全文。`JwImportViewModel` 把这批快照存进 `lastAttempts`,留给诊断用(`JwImportViewModel.kt:71`)。
 
-规模感:`app/src/main/assets/schools.json` 当前 185 所学校、29 种 type(逐 type 分布见[学校库](Schools-Registry)的「协议分布」表),前三名是 zf_new(79 所)、qz(36 所)、zf(13 所)。
+规模感:`app/src/main/assets/schools.json` 当前 337 所学校、29 种 type(逐 type 分布见[学校库](Schools-Registry)的「协议分布」表),前三名是 zf_new(79 所)、qz(36 所)、zf(13 所)。
 
 ## JwCourse:中间模型
 

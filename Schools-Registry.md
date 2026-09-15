@@ -1,6 +1,6 @@
 # 学校库 schools.json
 
-> 一句话 TL;DR:`app/src/main/assets/schools.json` 是教务直连导入的学校目录,185 所学校、29 种教务协议。这页讲字段含义、协议分布、搜索框里输入 URL 后的域名匹配,以及怎么让新学校进这张表。
+> 一句话 TL;DR:`app/src/main/assets/schools.json` 是教务直连导入的学校目录,337 所学校、29 种教务协议。这页讲字段含义、协议分布、搜索框里输入 URL 后的域名匹配,以及怎么让新学校进这张表。
 
 ## 文件结构
 
@@ -28,7 +28,7 @@ schools.json 共 1592 行,顶层是一个 JSON 数组,每个元素一所学校:
 | aliases | 搜索别名:英文缩写(`hrbeu`)、域名(`ysu.edu.cn`)、拼音全拼都可以放 |
 | sortKeyFull | 完整拼音,同一字母组内的排序键,由 pypinyin 预生成 |
 
-字段语义的权威定义在数据类 `app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:13`。185 条全部带 `url` 和 `type`,点行即可进登录流程。`status` 全表只显式出现一次:燕山大学标 `grad_supported`,因为走的是研究生平台(app/src/main/assets/schools.json:1367)。
+字段语义的权威定义在数据类 `app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:13`。337 条全部带 `url` 和 `type`,点行即可进登录流程。`status` 全表只显式出现一次:燕山大学标 `grad_supported`,因为走的是研究生平台(app/src/main/assets/schools.json:1367)。
 
 ### status 取值
 
@@ -44,7 +44,7 @@ schools.json 共 1592 行,顶层是一个 JSON 数组,每个元素一所学校:
 
 判定逻辑:`isSupported` 只认前两种(`app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:24`);JSON 里 `status` 缺失或写错值,解析时一律回落 `supported`(`app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:161`)。所以老条目不写 `status` 也没关系。
 
-另一个预留字段是 `enableFetch`,数据类里有(`app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:22`),决定该校是否在 WebView 里走 fetch 抓取;当前 185 条都没写它,全部走默认值 `false`。
+另一个预留字段是 `enableFetch`,数据类里有(`app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:22`),决定该校是否在 WebView 里走 fetch 抓取;当前 337 条都没写它,全部走默认值 `false`。
 
 ## 协议分布
 
@@ -102,7 +102,7 @@ App 代码不读这个文件,它只服务于许可证合规。用户能看到的
 | 测试 | 锁什么 |
 |---|---|
 | `app/src/test/java/com/lingion/sleepy/data/jw/SchoolsJsonConsistencyTest.kt:17` | 每条 `type` 必须是 `JwProtocol` 已声明常量,且能被 `JwParserRegistry` 路由到 parser |
-| `app/src/test/java/com/lingion/sleepy/data/jw/Schools179CrossValidationTest.kt:171` | 总数钉在 185(:178);禁 RFC1918 私网地址(:45);多所学校条目钉在采集验证过的 host 上 |
+| `app/src/test/java/com/lingion/sleepy/data/jw/Schools179CrossValidationTest.kt:171` | 总数钉在 337(:179);禁 RFC1918 私网地址(:45);多所学校条目钉在采集验证过的 host 上 |
 | `app/src/test/java/com/lingion/sleepy/data/jw/JwNewSchoolsTest.kt:13` | 要求 `app/src/test/resources/jw/schools.json` 副本与主资产一致,不同步会报错并提示 cp 命令 |
 
 ## 提交新学校
@@ -111,7 +111,7 @@ App 代码不读这个文件,它只服务于许可证合规。用户能看到的
 
 1. 按手册下载 sleepy-collector(Windows/macOS/Linux 四个平台的直链在手册第 1 节),登录教务系统后一键打包成 `sleepy-adapt-*.zip`。
 2. 提交:发邮件到手册里给的邮箱,或用 [School Adaptation Request](https://github.com/lingion/sleepy/issues/new?template=school_adaptation.yml) issue 模板附上 zip。手册承诺有采集包的适配通常 1-2 天完成(.github/ISSUE_TEMPLATE/school_adaptation.yml:11)。
-3. 剩下的写 parser、加条目、跑一致性测试都由维护者完成。新条目进表时必须同时更新测试副本并让 185 的总数断言跟着涨,否则 CI 挂。
+3. 剩下的写 parser、加条目、跑一致性测试都由维护者完成。新条目进表时必须同时更新测试副本并让 337 的总数断言跟着涨,否则 CI 挂。
 
 手册第 4 节写明了采集包里有什么:课表数据、页面 HTML、教务代码文件;拿不到密码和验证码,姓名学号建议提交前自查替换。
 

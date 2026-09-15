@@ -25,9 +25,9 @@
 
 ### 目录数据
 
-学校列表来自 `app/src/main/assets/schools.json`,实测 185 条,每条都带教务 URL。字段定义在 `JwSchoolInfo`(app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:13-22):`sortKey`(首字母)、`name`、`url`、`type`(协议类型)、`status`、`aliases`(英文简称)、`sortKeyFull`(完整拼音,预生成)。解析在 `JwImportViewModel.parseSchoolsJson`,键名以 `_` 开头的元数据块会被跳过(app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:145-176)。
+学校列表来自 `app/src/main/assets/schools.json`,实测 337 条,每条都带教务 URL。字段定义在 `JwSchoolInfo`(app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:13-22):`sortKey`(首字母)、`name`、`url`、`type`(协议类型)、`status`、`aliases`(英文简称)、`sortKeyFull`(完整拼音,预生成)。解析在 `JwImportViewModel.parseSchoolsJson`,键名以 `_` 开头的元数据块会被跳过(app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:145-176)。
 
-当前 184 条 status=supported,1 条 grad_supported(燕山大学,研究生博雅平台)。代码支持 pending(待适配)、grad_pending、legacy 三种徽章(SchoolSelectScreen.kt:470-508),暂时没有这类条目。只有 supported 且有 URL 的学校可以点进(SchoolSelectScreen.kt:417)。185 条全部带教务 URL,没有待适配占位。
+当前 184 条 status=supported,1 条 grad_supported(燕山大学,研究生博雅平台)。代码支持 pending(待适配)、grad_pending、legacy 三种徽章(SchoolSelectScreen.kt:470-508),暂时没有这类条目。只有 supported 且有 URL 的学校可以点进(SchoolSelectScreen.kt:417)。337 条全部带教务 URL,没有待适配占位。
 
 两个特殊条目:北京邮电大学的「新教务(VPN)」「新教务(WebVPN)」,sortKey 是 `*`,排在 A 组之前(schools.json 实测),给必须走学校 VPN 才能进教务的场合用。
 

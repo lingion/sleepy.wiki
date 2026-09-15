@@ -1,6 +1,6 @@
 # Testing
 
-> 一句话 TL;DR:这套测试体系用 JUnit 把 185 所学校的解析契约、几何引擎、撤回快照、组件 manifest 接线和导入往返锁成可执行的回归网。本页给想加新学校、加新组件变体、改动几何/撤回的贡献者看。
+> 一句话 TL;DR:这套测试体系用 JUnit 把 337 所学校的解析契约、几何引擎、撤回快照、组件 manifest 接线和导入往返锁成可执行的回归网。本页给想加新学校、加新组件变体、改动几何/撤回的贡献者看。
 >
 > 本文基于 v1.0.54。
 
@@ -8,11 +8,11 @@
 
 ## 测试规模与构成(截至 v1.0.54)
 
-测试类 151 个,用例 1499 个(`@Test` 数累加)。包结构按职责拆:
+测试类 166 个,用例 1499 个(`@Test` 数累加)。包结构按职责拆:
 
 | 包 | 测试类数 | 锁的对象 |
 | --- | --- | --- |
-| `data/jw` | 52 | 教务解析器(`Jw*Parser`)+ 协议识别 + 185 校回归 + `schools.json` 一致性 |
+| `data/jw` | 43 | 教务解析器(`Jw*Parser`)+ 协议识别 + 337 校回归 + `schools.json` 一致性 |
 | `data/parser` | 19 | 文本/ICS/JSON/WakeUp 分享 + sleepy-v1 原生格式的导入导出 + 无损往返 |
 | `util` | 22 | 几何引擎(`ConflictLayoutEngine`、`ClusterOwnTimeGeometry`)、`TimeTableUtils`、`HolidayManager`、`DateUtils` |
 | `widget` | 23 | 10 个 widget 变体的 manifest/接线/路由/渲染契约,跨厂商 pin 路由 |
@@ -59,7 +59,7 @@ Room 实例、Compose 树、Glance 渲染都没法在纯 JVM 里搭起来。仓�
 | `JwParserFixtureTest` | 63 个脱敏样本九字段契约,顺序敏感 |
 | `JwProtocolFixtureMatrixTest` | expectedProtocol 指纹与 detectProtocolFromHtml 一致 |
 | `SchoolsJsonConsistencyTest` | schools.json 的 type 可声明、可路由、displayName/category 不缺 |
-| `Schools179CrossValidationTest` | 条目总数 185,私网地址与死链永不入清单 |
+| `Schools179CrossValidationTest` | 条目总数 337,私网地址与死链永不入清单 |
 | `ConflictLayoutEngineTest` | 聚簇闭包、变体分配、z 序翻转 |
 | `ClusterOwnTimeGeometryTest` | 簇内几何 (startFrac, endFrac) 契约与坐标系一致 |
 | `PinWidgetRoutingTest` | widget_type 路由覆盖全部 10 个变体,未知值回落 WeekGrid |
@@ -70,7 +70,7 @@ Room 实例、Compose 树、Glance 渲染都没法在纯 JVM 里搭起来。仓�
 - `JwParserFixtureTest`(`data/jw/JwParserFixtureTest.kt:18`)63 个手写脱敏样本走九字段契约(类头注释 :11),每个样本的 `name/day/startNode/endNode/startWeek/endWeek/type/teacher/room` 与 `*.expected.json` 逐字对比(:110)。case 表注册量有下限闸(:104 钉至少 60 条),防样本被悄悄删。
 - `JwProtocolFixtureMatrixTest`(`data/jw/JwProtocolFixtureMatrixTest.kt:14`)读 `detection-pages/*.expected.json` 的 `_fingerprint` 字段,断言 `detectProtocolFromHtml` 对每个样本返回正确的协议族(:17),并要求 `htmlMarkers` 至少一条命中。断言数本身有下限(至少 10 个正样本),缺一 = 有协议族的 expected.json 被删。
 - `JwProtocolDetectionTest`(`data/jw/JwProtocolDetectionTest.kt`)用 `@RunWith(Parameterized)` 把 URL/HTML 样本参数化,逐个钉死 `detectProtocolFromUrl` 与 `detectProtocolFromHtml` 的返回值,对抗样本(webvpn URL、指纹混淆页)也在参数表里。
-- `Schools179CrossValidationTest`(`data/jw/Schools179CrossValidationTest.kt:19`)钉死 `schools.json` 总数 185(:177、:178)、RFC1918 私网地址永不入清单(:45)、已出售/废弃域永不再出现。名字里的 179 是历史基线,现在已涨到 185,新增学校必须同步抬这个数。
+- `Schools179CrossValidationTest`(`data/jw/Schools179CrossValidationTest.kt:19`)钉死 `schools.json` 总数 337(:179)、RFC1918 私网地址永不入清单(:45)、已出售/废弃域永不再出现。名字里的 179 是历史基线,现在已涨到 337,新增学校必须同步抬这个数。
 
 第三类挑几个有代表性的:
 
@@ -142,4 +142,4 @@ Room 实例、Compose 树、Glance 渲染都没法在纯 JVM 里搭起来。仓�
 - [撤回系统](Undo-System)
 - [代码库地图](Codebase-Map)
 
-> 源码:`app/src/test/java/com/lingion/sleepy/`(151 个测试类)、`app/src/test/resources/jw_fixtures/`(488 文件,老根)、`app/src/test/resources/jw/fixtures/`(73 文件,新根)、`app/src/test/resources/zf-new/`、`app/build.gradle.kts:62-65`(testOptions)、`app/build.gradle.kts:146-151`(testImplementation)、`.github/PULL_REQUEST_TEMPLATE.md`(testDebugUnitTest + lintDebug 双闸)。
+> 源码:`app/src/test/java/com/lingion/sleepy/`(166 个测试类)、`app/src/test/resources/jw_fixtures/`(488 文件,老根)、`app/src/test/resources/jw/fixtures/`(73 文件,新根)、`app/src/test/resources/zf-new/`、`app/build.gradle.kts:62-65`(testOptions)、`app/build.gradle.kts:146-151`(testImplementation)、`.github/PULL_REQUEST_TEMPLATE.md`(testDebugUnitTest + lintDebug 双闸)。
