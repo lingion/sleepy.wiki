@@ -6,7 +6,7 @@
 
 ### [README.md](https://github.com/lingion/sleepy/blob/main/README.md) / [README_EN.md](https://github.com/lingion/sleepy/blob/main/README_EN.md)
 
-中文版是本体,英文版是翻译,两者小节一一对应(README_EN.md:33-478)。内容覆盖:概要(包名、SDK、语言)、三种视图、多课表管理、节次配置、教务导入与协议族、七种导入格式、四类导出、五类 Widget、冲突与撤回、OPPO 流体云、提醒、关于页、主题、技术栈、项目结构、构建安装。学校目录数字以正文为准:高校教务直连数量写在 README.md:57(文案随版本更新,当前 schools.json 实测 337 所)。
+中文版是本体,英文版是翻译,两者小节一一对应(README_EN.md:33-478)。内容覆盖:概要(包名、SDK、语言)、三种视图、多课表管理、节次配置、教务导入与协议族、七种导入格式、四类导出、五类 Widget、冲突与撤回、OPPO 流体云、提醒、关于页、主题、技术栈、项目结构、构建安装。学校目录数字以正文为准:高校教务直连数量写在 README.md:57(文案随版本更新,当前 schools.json 实测 340 所)。
 
 两处入口容易被划过:
 - 顶部导航直接链到适配采集教程 `docs/adapt-kit/README.md`(README.md:24)。

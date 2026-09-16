@@ -43,7 +43,7 @@
 - `DEFAULT_TIME_JSON` 是 12 节默认作息,是唯一权威默认值(`TimeTableUtils.kt:27-40`)。
 - `timeSlotsFor` 把 JSON 转成逐节 TimeSlot 列表供 UI 渲染(`TimeTableUtils.kt:63-78`);`courseTimeString` / `courseTimeParts` 把「第 N 节起共 M 节」换算成「开始-结束」时间,课程自带时间(ownTime)时直接用自带值(`TimeTableUtils.kt:84-101`)。
 - `timeToNode` 反方向换算:根据 startTime/endTime 反算等效的(起始节, 节数),起始向下取整,结束停在节次空隙前、绝不跨过空隙吸附到下一节(`TimeTableUtils.kt:120-139`)。
-- 非常规时间课(跨午休等)渲染:`timeToFractionalRows` 按真实分钟算出网格内的浮点行坐标(`TimeTableUtils.kt:155-178`);`buildRenderSlotPlan` 在课尾溢进节次空隙时合成渲染期占位节次,占位行权重下限 0.36 行(`TimeTableUtils.kt:190,217-276`)。占位节次只存在于渲染,不写回 timeJson。
+- 非常规时间课(跨午休等)渲染:`timeToFractionalRows` 按真实分钟算出网格内的浮点行坐标(`TimeTableUtils.kt:155-178`);`buildRenderSlotPlan` 在课尾溢进节次空隙时合成渲染期占位节次,占位行权重下限 0.36 行(`TimeTableUtils.kt:190,217-276`)。占位节次只存在于渲染,不写回 timeJson。2026-09-16 起 `placeholderTextFits`/`placeholderExpandedWeight` 提供占位行文字适配检测与展开权重(随行高/缩放联动的纯几何函数);另有 `QqJoin` 构造 QQ 加群拉起链(show_pslcard 群资料卡直拉为主通道,官方加群组件仅在持有 qun.qq.com 生成的 key 时生成)。
 - 编辑与合并:`parseTimeSlotRows` / `buildTimeJsonFromRows` 负责 JSON↔行模型互转(`TimeTableUtils.kt:300-329`);`mergeMostComplete` 是「哪个大用哪个」的无损合并,结果节次数 = max(两边声明数, 导入课程实际到达的最大节),任何一方不得压小另一方(`TimeTableUtils.kt:367-390`);`remapCourseNodes` 在作息表变更后把旧课按真实时间重映射到新表节次(`TimeTableUtils.kt:400-419`)。
 - 课表外节次:第 0 节、第 -1 节、第 13 节这类边缘节次带 `edge=before/after` 元数据,与标准 1..N 节严格区分(`TimeTableUtils.kt:441,464-478`)。删课后 `reclaimUnusedEdgeNodes` 回收无课引用的边缘节点(`TimeTableUtils.kt:499-508`)。
 - `effectiveCourseTime` 是逐卡时间解析契约:非常规时间课直接用自带起止,边缘槽位用槽位默认时间,标准课用 1..N 节次时间(`TimeTableUtils.kt:537-554`)。

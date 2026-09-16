@@ -25,9 +25,9 @@
 
 ### 目录数据
 
-学校列表来自 `app/src/main/assets/schools.json`,实测 337 条,每条都带教务 URL。字段定义在 `JwSchoolInfo`(app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:13-22):`sortKey`(首字母)、`name`、`url`、`type`(协议类型)、`status`、`aliases`(英文简称)、`sortKeyFull`(完整拼音,预生成)。解析在 `JwImportViewModel.parseSchoolsJson`,键名以 `_` 开头的元数据块会被跳过(app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:145-176)。
+学校列表来自 `app/src/main/assets/schools.json`,实测 340 条,每条都带教务 URL。字段定义在 `JwSchoolInfo`(app/src/main/java/com/lingion/sleepy/data/jw/JwSchoolInfo.kt:13-22):`sortKey`(首字母)、`name`、`url`、`type`(协议类型)、`status`、`aliases`(英文简称)、`sortKeyFull`(完整拼音,预生成)。解析在 `JwImportViewModel.parseSchoolsJson`,键名以 `_` 开头的元数据块会被跳过(app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:145-176)。
 
-当前 184 条 status=supported,1 条 grad_supported(燕山大学,研究生博雅平台)。代码支持 pending(待适配)、grad_pending、legacy 三种徽章(SchoolSelectScreen.kt:470-508),暂时没有这类条目。只有 supported 且有 URL 的学校可以点进(SchoolSelectScreen.kt:417)。337 条全部带教务 URL,没有待适配占位。
+当前 338 条 status=supported,2 条 grad_supported(新疆大学研究生 yjspy 平台、燕山大学研究生博雅平台)。代码支持 pending(待适配)、grad_pending、legacy 三种徽章(SchoolSelectScreen.kt:470-508),暂时没有这类条目。只有 supported 且有 URL 的学校可以点进(SchoolSelectScreen.kt:417)。340 条全部带教务 URL,没有待适配占位。
 
 两个特殊条目:北京邮电大学的「新教务(VPN)」「新教务(WebVPN)」,sortKey 是 `*`,排在 A 组之前(schools.json 实测),给必须走学校 VPN 才能进教务的场合用。
 
@@ -50,9 +50,9 @@
 - URL 的注册域与目录某条目相同,直接映射到该条目,显示「匹配学校:xx」(SchoolSelectScreen.kt:251-253;app/src/main/java/com/lingion/sleepy/data/jw/SchoolDomainMatch.kt:63-74)。注册域取域名末两段,`edu.cn` 这类多段后缀取末三段(SchoolDomainMatch.kt:24-37),同一学校的教务域名和子站会落到同一条目。这样拿到的是权威教务 URL 和协议 type,避免在门户页抓出 0 课。WebVPN 重写过的 host(路径带 `/webvpn/` 或 host 是 `webvpn.` 开头)看不到原域名,不参与映射(SchoolDomainMatch.kt:52-57)。
 - 没有匹配条目,就建一个「自定义教务」条目,type 先按 URL 特征检测:`/jwglxt/` 判新版正方、`/jsxsd/` 判强智、`/jwapp/` 判金智、`default2.aspx` 判老正方,几十条锚点按序匹配(JwImportViewModel.kt:309-426),命中即进对应协议;检测不到留空、留给解析阶段盲判(SchoolSelectScreen.kt:258-265)。
 
-## 协议类型:29 种
+## 协议类型:31 种
 
-`type` 字段就是协议 ID。schools.json 里实测出现 29 种;解析器注册表 `JwParserRegistry.FACTORIES` 注册了 31 个工厂(app/src/main/java/com/lingion/sleepy/data/jw/JwParserRegistry.kt:65-97),多出的 `qz_crazy` 和 `hniu` 暂时没有学校条目。逐 type 的学校数分布以[学校库](Schools-Registry)的「协议分布」表为准(同一份 schools.json 实测计数),大类规模:正方系 93 所、强智系 45 所、金智系 16 所、URP 9 所,余下为青果/湖南科大/EAMS5 与 12 种单校自建协议。
+`type` 字段就是协议 ID。schools.json 里实测出现 31 种;解析器注册表 `JwParserRegistry.FACTORIES` 注册了 31 个工厂(app/src/main/java/com/lingion/sleepy/data/jw/JwParserRegistry.kt:65-97)。逐 type 的学校数分布以[学校库](Schools-Registry)的「协议分布」表为准(同一份 schools.json 实测计数),大类规模:正方系 136 所、强智系 76 所、超星 43 所、金智系 43 所、URP 11 所,余下为青果/湖南科大/EAMS5 与单校自建协议(`yethan`、`xju_post` 为 2026-09 新增)。
 
 几个代表(type 常量定义见 app/src/main/java/com/lingion/sleepy/data/jw/JwProtocol.kt:19-194):
 

@@ -46,6 +46,8 @@
 
 时间栏每节一格(`SingleTimeHeadCell`,`app/src/main/java/com/lingion/sleepy/ui/component/CourseTableView.kt:383`),两行文字:「第N节」加「08:00-09:35」。渲染期合成的占位节次格子换半透明底、不显示节号(`app/src/main/java/com/lingion/sleepy/ui/component/CourseTableView.kt:387-398`)。
 
+占位行高度按真实分钟加权(权重下限 0.36 行保证可见)。2026-09-16 起:文字放不下的窄占位行(如只溢出 5 分钟)自动渲染为纯灰块,点击展开到正好显示完时间文字(下方时间轴同帧微移),再点折叠回按分钟比例的高度;时间文字放得下的长占位行(如午休)照常显示文字。灰置只作用于时间轴左栏的占位卡片本身,课程卡片照常渲染。
+
 ## 卡片视觉规格
 
 单课卡片是 `CourseOverlayCard`(`app/src/main/java/com/lingion/sleepy/ui/component/CourseTableView.kt:427`):

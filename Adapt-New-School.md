@@ -43,7 +43,7 @@
 
 ## 判断协议
 
-写代码前先回答:已有协议族能不能接住你学校。当前 schools.json 有 337 条学校条目,29 种 type 在用;JwParserRegistry 可路由 31 种协议常量(app/src/main/java/com/lingion/sleepy/data/jw/JwProtocol.kt:210-216)。量最大的两家:zf_new(正方新版)79 校,qz(强智)36 校。
+写代码前先回答:已有协议族能不能接住你学校。当前 schools.json 有 340 条学校条目,31 种 type 在用;JwParserRegistry 可路由 31 种协议常量(app/src/main/java/com/lingion/sleepy/data/jw/JwProtocol.kt:210-216)。量最大的两家:zf_new(正方新版)122 校,qz(强智)67 校。
 
 判型入口是 `JwImportViewModel.detectProtocol(html, url)`:URL 路径指纹优先,HTML 锚点其次(app/src/main/java/com/lingion/sleepy/data/jw/JwImportViewModel.kt:130-135)。URL 带 `/jwglxt/` 大概率正方新版,带 `/jsxsd/` 大概率强智。判型逻辑本体在 JwProtocol 与 `detectProtocolFromUrlImpl`,别在 PR 里另造一套。
 

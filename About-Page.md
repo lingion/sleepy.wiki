@@ -13,8 +13,9 @@
 3. 作者
 4. 开源地址
 5. 反馈与建议
-6. 开源声明(进入二级页)
-7. 自动检查更新开关
+6. QQ 交流群(点击复制群号并拉起 QQ:mqqapi 群资料卡直拉 → show_pslg 备选 → TIM/QQ 首页 → 浏览器加群页兜底;群号始终同时复制到剪贴板)
+7. 开源声明(进入二级页)
+8. 自动检查更新开关
 
 ## 版本号显示
 
@@ -52,7 +53,7 @@
 2. 贡献者区块:直接向本项目提交并合入代码的开发者,当前收录 1 人(jim139129,NEU 教务导入修复)(`LicenseScreen.kt:105-120`、`LicenseScreen.kt:521-526`)。
 3. 教务适配致谢导语:折叠卡,默认收起,展开后是 `about_license_body` 全文(`LicenseScreen.kt:122-163`、`app/src/main/res/values/strings.xml:641`)。
 4. 跨校普适项目:9 张固定卡,不可展开,含 WakeUp 课程表、WakeupSchedule_BUPT、时光课程表 cqu.js、FlowCourse 等(`LicenseScreen.kt:313-350`)。
-5. 按学校致谢:每所学校一张卡,当前 36 校,默认收起,点开后列出该校参考的全部学生维护 GitHub 项目(`LicenseScreen.kt:359-512`)。
+5. 按学校致谢:每所学校一张卡,当前 38 校,默认收起,点开后列出该校参考的全部学生维护 GitHub 项目(`LicenseScreen.kt:359-512`)。
 
 每校卡的展开/收起状态存在 `mutableStateMapOf` 里,进出页面不重置(`LicenseScreen.kt:56`、`LicenseScreen.kt:63`)。
 

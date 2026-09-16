@@ -4,7 +4,7 @@
 
 ## 在哪生效
 
-仓库内只有一个搜索框用拼音匹配:**学校选择页**(教务直连导入的第一步)。它列出 assets/schools.json 里的 337 所学校(`app/src/main/assets/schools.json`),顶部搜索框输入时实时过滤:
+仓库内只有一个搜索框用拼音匹配:**学校选择页**(教务直连导入的第一步)。它列出 assets/schools.json 里的 340 所学校(`app/src/main/assets/schools.json`),顶部搜索框输入时实时过滤:
 
 ```kotlin
 // app/src/main/java/com/lingion/sleepy/ui/screen/imports/SchoolSelectScreen.kt:142
@@ -19,7 +19,7 @@ val matched = schools.filter { PinyinMatcher.match(it.name, it.sortKey, query, i
 2. 任一别名(aliases)包含查询词;
 3. 名称转拼音首字母串后包含查询词。
 
-schools.json 里 49/337 条目带 aliases(`app/src/main/assets/schools.json` 实测统计),别名既有拼音类(`"ahu"`)也有域名类(`"lyu.edu.cn"`,见 JwNewSchoolsTest.kt:44-52 的临沂大学用例)。别名命中优先排序:完全等于查询词的别名条目排最前(SchoolSelectScreen.kt:143)。
+schools.json 里 52/340 条目带 aliases(`app/src/main/assets/schools.json` 实测统计),别名既有拼音类(`"ahu"`)也有域名类(`"lyu.edu.cn"`,见 JwNewSchoolsTest.kt:44-52 的临沂大学用例)。别名命中优先排序:完全等于查询词的别名条目排最前(SchoolSelectScreen.kt:143)。
 
 ## 算法:首字母,非全拼
 
@@ -35,7 +35,7 @@ schools.json 里 49/337 条目带 aliases(`app/src/main/assets/schools.json` 实
 ## 性能
 
 - 汉字表是 `by lazy` 单次构建,构建成本只在首次搜索时付一次(`PinyinMatcher.kt:10`)。
-- 过滤是 O(学校数 × 名称长) 的线性扫描,337 条数据量下逐条转首字母串再 `contains`,每帧输入都能即时完成(SchoolSelectScreen.kt:138-145,`remember(schools, query)` 缓存过滤结果)。
+- 过滤是 O(学校数 × 名称长) 的线性扫描,340 条数据量下逐条转首字母串再 `contains`,每帧输入都能即时完成(SchoolSelectScreen.kt:138-145,`remember(schools, query)` 缓存过滤结果)。
 - 无字典文件加载、无网络、无第三方库——整张表就编在 `PinyinMatcher.kt` 源码里。
 
 ## 局限

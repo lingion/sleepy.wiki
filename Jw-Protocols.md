@@ -7,7 +7,7 @@
 
 教务协议的单一事实源是 `JwProtocol.kt` 里的 TYPE 常量(`app/src/main/java/com/lingion/sleepy/data/jw/JwProtocol.kt:19`)。v1.0.54 共定义 34 个常量,其中 `help`/`login`/`maintain` 是 UI 标记(login 显示「特殊登录(v1 暂不支持)」),不对应 parser。剩下 31 种全部可路由,`JwProtocol.ALL_TYPES` 按识别优先级列出(`JwProtocol.kt:210`),`JwParserRegistryTest` 把 31 这个数字钉死在测试里(`app/src/test/java/com/lingion/sleepy/data/jw/JwParserRegistryTest.kt:33`)。
 
-31 种中 29 种出现在学校目录 `app/src/main/assets/schools.json` 的 337 个条目里。`qz_crazy` 和 `hniu` 有 parser、暂无目录条目。每种协议最终产出同一种中间结构 `JwCourse`(九字段:name/day/startNode/endNode/startWeek/endWeek/type/teacher/room,`JwCourse.kt:12`),周次 type 统一语义:0=每周、1=单周、2=双周。
+schools.json 的 340 个条目实测出现全部 31 种注册协议。`qz_crazy` 和 `hniu` 有 parser、暂无目录条目。每种协议最终产出同一种中间结构 `JwCourse`(九字段:name/day/startNode/endNode/startWeek/endWeek/type/teacher/room,`JwCourse.kt:12`),周次 type 统一语义:0=每周、1=单周、2=双周。
 
 ## 协议矩阵
 
