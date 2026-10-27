@@ -4,7 +4,7 @@
 
 ## 安装
 
-想先不装就体验?打开 [Web 版](https://sleepy.qdp.qzz.io)(浏览器即用,支持导入,数据存本地浏览器)。想装 App 再往下走。
+想先不装就体验?打开 [Web 版](https://sleepy.is-my.app/preview)(浏览器即用,支持导入,数据存本地浏览器)。想装 App 再往下走。
 
 从 [Releases](https://github.com/lingion/sleepy/releases) 下载 APK。三种 ABI:arm64-v8a(主流机型)、armeabi-v7a(32 位老机)、x86_64(模拟器)。装一个对得上你手机架构的,拿不准就 arm64-v8a。
 
