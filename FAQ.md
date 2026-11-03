@@ -1,124 +1,58 @@
 # 常见问题
 
-> 以仓库 README/FAQ 与代码为准整理。版本相关答案随发布更新。
+> 导入、课程调整、组件和提醒的常用排查方法。
 
-## 关于项目
+## 学校在列表中，为什么仍不能导入？
 
-**Q:Sleepy 和 WakeUp 课程表什么关系?**
-没有关系。独立项目、独立作者、独立代码。格式层面兼容:WakeUp 导出的 JSON/分享文本 Sleepy 能导,反向 WakeUp 兼容 JSON 也能导出。
+学校目录同时包含已有支持、待验证和待适配的学校。收录不代表已经支持直接导入，请先查看状态和入口提示，详见[学校目录](Schools-Registry)。
 
-**Q:免费吗?有内购吗?**
-免费,GPL-3.0 开源,无内购无订阅。
+## 登录后抓不到课表
 
-**Q:有广告吗?会上传数据吗?**
-无广告,代码里没有广告 SDK;无分析 SDK(Firebase/Crashlytics/Sentry 等都没有),课表数据只在本地 Room 库。
+确认已进入实际课表页、所选学期正确且登录没有过期。若仍失败，记录学校、教务地址和失败阶段，并按[教务导入](Jw-Import)或[适配新学校](Adapt-New-School)反馈。
 
-**Q:要注册账号吗?**
-不要。不收任何个人信息。
+## WakeUP 口令与课表文件怎样导入？
 
-**Q:iPhone 能装吗?**
-不能。截至 2026-09 没有公开 iOS 版。
+在线口令需要联网，并粘贴带「分享口令」的完整分享文案。只粘贴单独的一串字符可能无法触发获取；包含完整课程数据的 JSON 或 ICS 可在本机解析。见[口令导入](WakeUp-Share)。
 
-## 安装运行
+## 文本解析失败或字段错位
 
-**Q:最低 Android 版本?**
-Android 8.0(API 26)。compileSdk 37。
+纯文本按固定顺序填写：课程名、教师、地点、星期、节次范围、周次范围，可附周次类型。不能自由交换列序，非连续周次可拆行。参照[文本导入示例](Text-Import)，再核对预览和未识别行。
 
-**Q:三种 APK 怎么选?**
-arm64-v8a 主流机型;armeabi-v7a 32 位老机;x86_64 模拟器。
+## 只想停一次课或临时换时间
 
-**Q:ColorOS/OPPO/一加桌面组件空白?**
-v1.0.29 前用 Glance 异步渲染,ColorOS 冻 SessionWorker 导致不刷新;v1.0.29 起全切同步 RemoteViews + Canvas。升级解决。详见[桌面组件渲染技术](Widget-Rendering)。
+在网格视图找到对应日期的课程，长按后使用本次课操作。整门课表单会修改该课程的时段安排，临时变更见[单次课程调整](Single-Occurrence)。
 
-## 导入导出
+## 调课后原日期和目标日期怎样显示？
 
-**Q:学校不在名单里怎么办?**
-用 `school_adaptation.yml` 模板开 issue,附教务系统 URL + 失败现象。维护者先做 URL 协议指纹识别,不行才要采集包,采集按 [adapt-kit](https://github.com/lingion/sleepy/tree/main/docs/adapt-kit) 走。账号密码验证码永远不提交。详见[新学校适配指南](Adapt-New-School)。
+原日期的周期课移到目标日，目标日原周期课不会叠加。直接指定日期的单次课独立保留；单双周按原日期判断，提醒在目标日发出。见[节假日与调休](Holiday-System)。
 
-**Q:教务直连安全吗?**
-WebView 加载真实教务登录页,账号密码只进 WebView,不进 Sleepy 任何持久化层。抓到课表数据即关闭。
+## 课表或组件的上课时间不对
 
-**Q:支持哪些导入格式?**
-七种:WakeUp 分享文本(以「【来自WakeUp课程表】」开头)、WakeUp JSON、ICS、CSV、HTML 表格、制表符分隔纯文本、sleepy-v1。自动识别,不用手动指定。详见[导入格式全解](Import-Formats)。
+核对学期起始日、课程节次、绑定作息，以及课程是否使用非常规时间。组件还需检查绑定课表和显示日期。见[作息表管理](Period-Tables)。
 
-**Q:sleepy-v1 是什么?**
-v1.0.49 引入的 Sleepy 原生纯文本格式,带 `chk` 完整性校验字段,导入导出完整还原。老格式继续保留。详见[导出课表](Export)。
+## 桌面组件未刷新或显示另一张表
 
-**Q:导出格式有哪些?**
-WakeUp 兼容 JSON、分享文本、ICS、sleepy-v1。文件落 `Download/Sleepy/`,自动弹系统分享。
+到「我的 → 小组件」手动刷新，在「添加或管理桌面小组件」中核对课表、日期导航、滚动与固定窗口。系统后台限制可能延迟自动刷新，详见[组件排障](Widget-Update-Chain)。
 
-**Q:导出去的文件别人能导回 Sleepy 吗?**
-能。WakeUp JSON / ICS / sleepy-v1 三个方向都能回。
+## 提醒没出现，或没选中的课表也在提醒
 
-**Q:能从 WakeUp 迁移吗?**
-能。WakeUp 导出 JSON 或分享文本 → Sleepy 导入。2021 前的老格式也认。
+检查「我的 → 提醒」总开关、提醒类型、系统权限和每张课表的提醒开关。主界面未选中的课表也可参与提醒；每表默认开启，总开关默认关闭。见[通知与提醒](Notifications)。
 
-## 桌面组件
+## 撤回能保留多久？
 
-**Q:五种桌面组件分别是什么?**
-Today(4×3,今日列表)、TwoDay(5×3,今天+明天)、WeekList(5×4,7 日概览)、WeekView(5×4,周视图缩略)、WeekGrid(4×5,完整时间网格)。详见[桌面组件总览](Widgets-Overview)。
+默认保留 5 步，关闭应用或系统清理后可能丢失。实验室中设为 0 会清空并停止记录，-1 为不限步数。撤回不恢复偏好设置或系统日历事件，见[撤回与重做](Undo-System)。
 
-**Q:WeekGrid 颜色和主 app 不一样?**
-那是 bug。三条渲染路径(主 app / WeekGrid / 截图渲染器)统一走黄金角 HSL(137.508°)课程配色。
+## 分享、换机和系统日历如何选择？
 
-**Q:桌面组件不刷新?**
-1) 通知权限给了没;2) 省电白名单(ColorOS/MIUI/EMUI 都吃这个);3) 版本 < v1.0.29 是 Glance 问题,升级。
+分享单张课表或作息表使用 `.sleepy`；换机使用 `.sleepybackup`，但它仍有[备份范围](Backup-Migration)。[系统日历](System-Calendar)用于查看具体课程事件，不能替代备份。
 
-**Q:桌面组件上点课程没反应?**
-部分厂商桌面(MIUI/ColorOS/OneUI)吃点击事件,换第三方桌面(如 Nova)验证。
+## 找不到文档中的功能
 
-## 提醒
-
-**Q:课前提醒能自由设吗?**
-能,1-999 分钟自由输入。
-
-**Q:关了提醒还能收到?**
-不能。master toggle 在「我的 → 提醒」,默认关闭。
-
-**Q:提醒是本地推还是云推?**
-本地。AlarmManager 精确 + 非精确双路,BootReceiver 开机重注册。
-
-## 课程与冲突
-
-**Q:同一时间两门课会丢一门?**
-不会。网格视图冲突多层保留,点被覆盖区域轮换显示。手动加冲突课会列实际重叠周次,确认才保存。详见[冲突课程](Conflict-Courses)。
-
-**Q:撤回能撤多远?**
-最近一次课表数据修改。切课表不算数据修改。详见[撤回系统](Undo-System)。
-
-**Q:能存多张课表?**
-能。每张表独立节次、开学日期、最大周数。
-
-**Q:节次能自动算?**
-能。自动模式填每节时长 + 总节数 + 首节时间 + 课间模板,推算全部。详见[节次系统](TimeSlot-System)。
-
-## 主题
-
-**Q:跟系统切深色吗?**
-「我的 → 外观与主题」可设跟随系统(动态取色)或 5 套预设。详见[外观与主题](Appearance)。
-
-**Q:Material You 动态色?**
-Android 12+ 从壁纸取色,旧设备走预设。
-
-## 开发构建
-
-**Q:自己编译?**
-```bash
-git clone https://github.com/lingion/sleepy.git
-cd sleepy
-./gradlew assembleDebug
-```
-JDK 17+。产物 `app/build/outputs/apk/debug/`,约 20 MB。Windows 用 `.\gradlew.bat assembleDebug`。
-
-**Q:跑测试?**
-`./gradlew testDebugUnitTest`。
-
-**Q:怎么贡献?**
-看仓库 CONTRIBUTING.md。commit 不带 Co-Authored-By。详见[参与贡献](Contributing)。
+先在「我的 → 关于」查看安装版本与来源，再对照[版本历史](Version-History)和 [Releases](https://github.com/lingion/sleepy/releases)。部分功能可能只在较新版本或测试版本中提供。
 
 ## 相关页面
 
 - [快速上手](Quick-Start)
-- [教务系统导入总览](Jw-Import)
+- [教务系统导入](Jw-Import)
 - [桌面组件总览](Widgets-Overview)
-- [参与贡献](Contributing)
+- [通知与提醒](Notifications)
