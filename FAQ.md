@@ -2,6 +2,16 @@
 
 > 导入、课程调整、组件和提醒的常用排查方法。
 
+## iPhone 怎样安装？
+
+中国大陆以外的 [App Store](https://apps.apple.com/app/id6827001840) 均已上线，可从商店安装正式版。中国大陆区仍在审核中，可加入 [TestFlight 公测](https://testflight.apple.com/join/SxymmDzf)，通过 Apple 的 TestFlight App 安装。
+
+正式商店与公测独立更新，实际版本、最低系统和功能以所选渠道说明为准，不能由 Android 版本号推断 iOS 功能完全相同。渠道核对日期为2026年11月10日。
+
+## Android 可以使用镜像下载吗？
+
+可以。在[官网下载页](https://sleepy.is-my.app/download/)选择“镜像下载”或“GitHub”。两种来源提供相同的正式 APK 和校验文件；连接不畅时切换来源，并使用发布页的 SHA-256 校验文件核对下载。
+
 ## 学校在列表中，为什么仍不能导入？
 
 学校目录同时包含已有支持、待验证和待适配的学校。收录不代表已经支持直接导入，请先查看状态和入口提示，详见[学校目录](Schools-Registry)。

@@ -2,6 +2,12 @@
 
 > 从安装、导入到桌面组件，按步骤完成首次设置。
 
+## 选择安装平台
+
+Android 用户可在[官网下载页](https://sleepy.is-my.app/download/)选择项目镜像或 GitHub 下载 APK。下文课表操作说明以 Android 为主。
+
+iPhone 用户可从[App Store](https://apps.apple.com/app/id6827001840)安装，中国大陆区仍在审核中，可使用 [TestFlight](https://testflight.apple.com/join/SxymmDzf)。正式商店与公测独立发布，操作入口和功能以安装版本为准。
+
 ## 安装
 
 从 [Releases](https://github.com/lingion/sleepy/releases) 下载 APK，系统需为 Android 8.0 或以上。不确定手机适合哪种安装包时，选择 universal，详见[系统要求与安装包](TechStack)。

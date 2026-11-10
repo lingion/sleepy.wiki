@@ -24,7 +24,8 @@ Sleepy 是 Android 课表应用，最低支持 Android 8.0。课程、课表、�
 
 | 入口 | 地址 |
 |---|---|
-| 下载与版本说明 | [Releases](https://github.com/lingion/sleepy/releases) |
+| Android 下载与版本说明 | [镜像或 GitHub 下载](https://sleepy.is-my.app/download/)、[Releases](https://github.com/lingion/sleepy/releases) |
+| iPhone 安装 | [App Store](https://apps.apple.com/app/id6827001840)；中国大陆区审核中，可用 [TestFlight](https://testflight.apple.com/join/SxymmDzf) |
 | 官网与在线体验 | [官网](https://sleepy.is-my.app)、[Web 体验](https://sleepy.is-my.app/preview) |
 | 反馈与讨论 | [Issues](https://github.com/lingion/sleepy/issues)、[Discussions](https://github.com/lingion/sleepy/discussions) |
 | 项目信息 | [GitHub 仓库](https://github.com/lingion/sleepy)、应用内「关于」 |
