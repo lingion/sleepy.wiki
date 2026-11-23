@@ -61,6 +61,7 @@
 **数据与设置**
 
 - [本地数据与保存](Data-Layer)
+- [课表设置](Schedule-Settings)
 - [通用设置](General-Settings)
 - [外观与主题](Appearance)
 - [节假日与调休](Holiday-System)

@@ -4,7 +4,9 @@
 
 ## 系统要求
 
-Sleepy 支持 Android 8.0 及以上系统。从 [Releases](https://github.com/lingion/sleepy/releases) 获取安装包，并阅读对应版本说明。
+Android 版支持 Android 8.0 及以上系统。液态玻璃的完整折射需要 Android 13 或更新版本。[官网下载](https://sleepy.is-my.app/download/) · [Android Releases](https://github.com/lingion/sleepy/releases)
+
+iOS 版独立发布。地区可用性、最低系统和可用功能以各渠道页面和所装版本为准。[App Store](https://apps.apple.com/app/id6827001840) · [TestFlight](https://testflight.apple.com/join/SxymmDzf) · [iOS 项目](https://github.com/lingion/sleepy-ios)
 
 ## 安装包选择
 

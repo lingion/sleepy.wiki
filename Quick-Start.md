@@ -8,9 +8,9 @@ Android 用户可在[官网下载页](https://sleepy.is-my.app/download/)选择�
 
 iPhone 用户可从[App Store](https://apps.apple.com/app/id6827001840)安装，中国大陆区仍在审核中，可使用 [TestFlight](https://testflight.apple.com/join/SxymmDzf)。正式商店与公测独立发布，操作入口和功能以安装版本为准。
 
-## 安装
+## 安装 Android 版
 
-从 [Releases](https://github.com/lingion/sleepy/releases) 下载 APK，系统需为 Android 8.0 或以上。不确定手机适合哪种安装包时，选择 universal，详见[系统要求与安装包](TechStack)。
+Android 版要求 Android 8.0 或以上。不确定设备架构时选择 universal，详见[系统要求与安装包](TechStack)。历史安装包可在各版本发布页获取。[GitHub Releases](https://github.com/lingion/sleepy/releases)
 
 测试包与正式包的数据可能分开。换机、卸载或切换安装渠道前，先阅读[备份与迁移](Backup-Migration)。
 
@@ -31,7 +31,7 @@ iPhone 用户可从[App Store](https://apps.apple.com/app/id6827001840)安装，
 
 进入「我的 → 小组件」添加和管理桌面组件，并核对每个组件选择的课表。
 
-进入「我的 → 提醒」开启总开关，选择每日摘要或课前提醒，检查「课表提醒」中的参与课表，再按提示授予权限。未在主界面选中的课表也可以参与提醒。
+进入「我的 → 提醒」开启总开关，选择每日摘要或课前提醒，展开「需要提醒的课表」，再按提示授予权限。首次手动配置前，提醒跟随当前课表。
 
 ## 相关页面
 
