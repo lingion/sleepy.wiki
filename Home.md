@@ -6,7 +6,7 @@
 
 - 安装并导入第一张课表：[快速上手](Quick-Start)。
 - 导入学校课表：[教务导入](Jw-Import)、[学校目录与状态](Schools-Registry)。
-- 接收分享或导入截图：[导入格式](Import-Formats)、[WakeUP 分享口令](WakeUp-Share)、[文本与文件导入](Text-Import)。
+- 接收分享或用 AI 转换课表：[导入格式](Import-Formats)、[WakeUP 分享口令](WakeUp-Share)、[文本与文件导入](Text-Import)。
 - 临时停课或换时间：[单次课程调整与快速加课](Single-Occurrence)。
 - 分享、换机与备份：[导出课表](Export)、[全量备份与迁移](Backup-Migration)。
 - 设置桌面与通知：[桌面组件](Widgets-Overview)、[通知与提醒](Notifications)。
@@ -14,7 +14,7 @@
 
 ## 应用能力
 
-Sleepy 提供独立发布的 Android 和 iOS 原生应用。本 Wiki 的操作说明以 Android v1.0.67 为基线，最低支持 Android 8.0。课程、课表、作息表和导入草稿默认保存在本机，可管理多张课表。
+Sleepy 提供独立发布的 Android 和 iOS 原生应用。本 Wiki 的操作说明以 Android v1.1.2 为基线，最低支持 Android 8.0。课程、课表、作息表和导入草稿默认保存在本机，可管理多张课表。
 
 主界面包含「课表」「今日」「管理」「我的」四个入口。宽屏横向使用时可并列查看课表和其他页面。
 
@@ -25,7 +25,7 @@ Sleepy 提供独立发布的 Android 和 iOS 原生应用。本 Wiki 的操作�
 | 入口 | 地址 |
 |---|---|
 | Android 下载与版本说明 | [镜像或 GitHub 下载](https://sleepy.is-my.app/download/)、[Releases](https://github.com/lingion/sleepy/releases) |
-| iPhone 安装与说明 | [App Store](https://apps.apple.com/app/id6827001840)、[TestFlight](https://testflight.apple.com/join/SxymmDzf)、[iOS 项目](https://github.com/lingion/sleepy-ios)，地区与渠道说明见[常见问题](FAQ) |
+| iPhone 安装与说明 | [中国大陆区 App Store](https://apps.apple.com/cn/app/sleepy-%E8%AF%BE%E7%A8%8B%E8%A1%A8/id6827001840)、[其他地区 App Store](https://apps.apple.com/app/id6827001840)、[iOS 项目](https://github.com/lingion/sleepy-ios)，渠道说明见[常见问题](FAQ) |
 | 官网与在线体验 | [官网](https://sleepy.is-my.app)、[Web 体验](https://sleepy.is-my.app/preview) |
 | 反馈与讨论 | [Issues](https://github.com/lingion/sleepy/issues)、[Discussions](https://github.com/lingion/sleepy/discussions) |
 | 项目信息 | [GitHub 仓库](https://github.com/lingion/sleepy)、应用内「关于」 |

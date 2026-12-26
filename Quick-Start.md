@@ -6,7 +6,7 @@
 
 Android 用户可在[官网下载页](https://sleepy.is-my.app/download/)选择项目镜像或 GitHub 下载 APK。下文课表操作说明以 Android 为主。
 
-iPhone 用户可从[App Store](https://apps.apple.com/app/id6827001840)安装，中国大陆区仍在审核中，可使用 [TestFlight](https://testflight.apple.com/join/SxymmDzf)。正式商店与公测独立发布，操作入口和功能以安装版本为准。
+iPhone 用户可从[中国大陆区 App Store](https://apps.apple.com/cn/app/sleepy-%E8%AF%BE%E7%A8%8B%E8%A1%A8/id6827001840)或[其他地区 App Store](https://apps.apple.com/app/id6827001840)安装，App Store 为唯一官方安装与更新渠道。iOS 版与 Android 版独立维护，操作入口和功能以安装版本为准。
 
 ## 安装 Android 版
 
@@ -16,7 +16,7 @@ Android 版要求 Android 8.0 或以上。不确定设备架构时选择 univers
 
 ## 导入第一张课表
 
-1. 打开「管理 → 添加课表」，选择教务、文本或文件导入，也可以手动新建。
+1. 打开「管理 → 添加课表」，选择教务直连、粘贴文本、AI 转换课表或从文件导入，也可以手动新建空白课表。
 2. 教务导入先选学校并查看状态。在应用内登录学校教务，进入实际课表页后抓取。
 3. 检查预览中的课名、周次、教师、地点和作息，再确认导入。WakeUP 口令请粘贴完整分享文案并保持联网。
 4. 核对课表属性中的学期开始日期、总周数和作息表。日期影响周次，作息影响上课钟点。
